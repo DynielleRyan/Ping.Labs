@@ -1,0 +1,8 @@
+{"version": "2.5.0", "commit": "3716cd9eb1732b6a73bf0990b28e8b0790731645", "sha256": {
+  "Ping.Labs-arm64.deb": "fcfd047b22aa0aa7d742dccebcf3c4cdfe0b4eb0899abc952f2c177643194433",
+  "Ping.Labs-arm64.tar.gz": "7f53774ddb59fd4ee2cdf560e045ba44dde3d5bd7d9e7160cb8d686482f91b1c",
+  "Ping.Labs.deb": "1f2b134202570321150e2d4b9a49fd2bcee2a87b36ffd7d115fda2e779fa8cd9",
+  "Ping.Labs.exe": "082632d9a2ef1a2910c5a85622daaabc4d2a3e42bbcc06dabf6dbbf5968ebdbf",
+  "Ping.Labs.run": "19111df6c0af4701d138ce9b00d942d489ee5420329e3931080ef53a0801d7bc",
+  "Ping.Labs.tar.gz": "87384bb4145f0a4ebfdbcf8499b2eeaf1189e1335aa66741e8540290b99ed822"
+}}
