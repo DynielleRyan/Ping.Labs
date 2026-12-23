@@ -1,5 +1,7 @@
 # Ping.Labs
 
+**This repository has the downloads and guide only. The source code is private.**
+
 Simulated network devices for testing and demoing PRTG, with no hardware needed.
 
 1. Run Ping.Labs on one computer.
