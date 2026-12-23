@@ -9,6 +9,8 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 
 ![The 3D server room with the device panel](screenshots/room.png)
 
+**This repository has the downloads and guide only. The source code is private.**
+
 ## Download
 
 | Computer | File in [downloads](downloads) | How to start it |
