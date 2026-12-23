@@ -27,6 +27,11 @@ On Linux, run the command in the folder that holds the file (usually `cd ~/Downl
 
 WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
 
+## New in 2.7
+
+- **In your PRTG**: connect your PRTG with a read-only API key, and each device's **Connect** tab lists the sensors PRTG really has on it, with their status.
+- A proper sign-in screen for the page password, with no user name to guess.
+
 ## New in 2.6
 
 - A Mac app for Apple silicon (beta).

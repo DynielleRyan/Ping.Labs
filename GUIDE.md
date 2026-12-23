@@ -123,6 +123,12 @@ It runs in the background with no window or Dock icon. Open the app again to get
 
 To remove it, turn off **Start at sign-in**, quit, and move the app to the Trash. Your devices are in `~/Library/Application Support/DeviceSimulator`.
 
+## See your real PRTG sensors
+
+Open a device's **Connect** tab, then **In your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
+
+The key is kept on the computer running Ping.Labs and is never shown on the page again.
+
 ## Lab file and PRTG setup instructions
 
 Under **Settings > Lab file**, **Save file** downloads one text file, such as `simulator-lab.txt`. It starts with what to type in PRTG for each device (address, ports, credentials and the sensors that fit, under PRTG's own headings), followed by the lab itself. **Open** that same file in Ping.Labs to get the devices. Lab files saved as `.json` by older versions still open.
@@ -215,7 +221,7 @@ The device's knobs drive what the sensors see: the CPU and memory sliders move t
 
 ## Keeping it safe
 
-- **Anyone on your network can open the simulator's page** and change things, unless you set a password: **Settings > Password**. Other computers are then asked for it (leave the user name empty). The computer the simulator runs on, opened as `localhost`, is never asked, so you can change or remove a forgotten password there. On a Linux server with no screen, reach it through SSH with `ssh -L 8080:localhost:8080 you@server`, then open `http://localhost:8080`.
+- **Anyone on your network can open the simulator's page** and change things, unless you set a password: **Settings > Password**. Other computers then get a Ping.Labs sign-in screen. The computer the simulator runs on, opened as `localhost`, is never asked, so you can change or remove a forgotten password there. On a Linux server with no screen, reach it through SSH with `ssh -L 8080:localhost:8080 you@server`, then open `http://localhost:8080`.
 - Starting the program with `SIM_PASSWORD` set still works. Everyone is then asked, this computer included.
 - The page uses plain `http`, so someone watching the network could read the password. Don't reuse one that matters.
 - Keep it on a lab or office network. Don't open its ports to the internet.
