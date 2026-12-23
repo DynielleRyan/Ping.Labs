@@ -109,6 +109,20 @@ On a Windows server, **Setup > What the PRTG login is allowed to do** starts as 
 
 Over DCOM, a login that isn't an administrator is refused altogether, as PRTG's own guide asks for an administrator there. The **Log** tab names the missing right. The rights follow Paessler's articles on [WMI sensors](https://helpdesk.paessler.com/en/support/solutions/articles/76000062954-my-wmi-sensors-don-t-work-what-can-i-do) and [non-administrator accounts](https://helpdesk.paessler.com/en/support/solutions/articles/76000088235-how-can-i-use-a-non-administrator-windows-account-for-wmi-monitoring-via-the-wsman-protocol-). Real Windows may word its errors differently.
 
+## Mac
+
+Needs a Mac with Apple silicon and macOS 12 or newer. This version is a beta.
+
+1. Unzip `Ping.Labs-mac.zip` and drag **Ping.Labs** to your Applications folder.
+2. Open it. macOS blocks it because it isn't notarized by Apple: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+3. Allow network access if asked. The page opens in your browser.
+
+Not on a Mac yet: giving a device its own IP address. That rules out database servers and a second WMI device.
+
+It runs in the background with no window or Dock icon. Open the app again to get the page back. **Settings** on the page has **Start at sign-in**, **Check for updates** and **Quit Ping.Labs**.
+
+To remove it, turn off **Start at sign-in**, quit, and move the app to the Trash. Your devices are in `~/Library/Application Support/DeviceSimulator`.
+
 ## Lab file and PRTG setup instructions
 
 Under **Settings > Lab file**, **Save file** downloads one text file, such as `simulator-lab.txt`. It starts with what to type in PRTG for each device (address, ports, credentials and the sensors that fit, under PRTG's own headings), followed by the lab itself. **Open** that same file in Ping.Labs to get the devices. Lab files saved as `.json` by older versions still open.

@@ -19,19 +19,17 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 | Debian, Ubuntu | `Ping.Labs.deb` | `sudo apt install ./Ping.Labs.deb` |
 | Raspberry Pi, ARM | `Ping.Labs-arm64.deb` | `sudo apt install ./Ping.Labs-arm64.deb` |
 | Other Linux | `Ping.Labs.run` | `chmod +x Ping.Labs.run && ./Ping.Labs.run` |
+| Mac with Apple silicon (beta) | `Ping.Labs-mac.zip` | Unzip, drag **Ping.Labs** to Applications, open it. |
+
+**Mac:** macOS blocks it the first time. Open **System Settings > Privacy & Security** and click **Open Anyway**. Quit from **Settings** on the web page. The Mac version is new and hasn't been tested on a real Mac yet.
 
 On Linux, run the command in the folder that holds the file (usually `cd ~/Downloads`). Then open **Ping.Labs** from your application menu, or `http://localhost:8080`.
 
-WMI over DCOM needs Linux. Everything else works on both.
+WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
 
-## New in 2.5
+## New in 2.6
 
-- Move whole racks in the simple view too. Both views keep the same order.
-- Drag the side panel wider or narrower.
-- One lab file: PRTG setup steps and the lab together, as a `.txt`.
-- Delete and remove ask in an app window, not a browser popup.
-- "Sensors that fit" and "What PRTG should show" fold away.
-- Windows tray notification when a new version is out.
+- A Mac app for Apple silicon (beta).
 
 ## What you can simulate
 
