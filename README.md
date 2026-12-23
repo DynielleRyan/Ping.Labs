@@ -27,10 +27,16 @@ On Linux, run the command in the folder that holds the file (usually `cd ~/Downl
 
 WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
 
+## New in 2.8
+
+- A much simpler side panel: pick the sensor type, then click a value to copy it.
+- Break something, Services, Log, Setup, Restart, Turn off, Duplicate and Delete are behind **⋯** next to the device's name.
+
 ## New in 2.7
 
-- **In your PRTG**: connect your PRTG with a read-only API key, and each device's **Connect** tab lists the sensors PRTG really has on it, with their status.
+- **Sensors in your PRTG**: connect your PRTG with a read-only API key, and each device's panel lists the sensors PRTG really has on it, with their status.
 - A proper sign-in screen for the page password, with no user name to guess.
+- 2.7.1: an SSH command Ping.Labs doesn't know is written whole to the system log.
 
 ## New in 2.6
 
@@ -57,7 +63,7 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 
 ## Add it to PRTG
 
-1. In Ping.Labs, add a device and open its **Connect** tab.
+1. In Ping.Labs, add a device and click it to see its values.
 2. In PRTG, add a device with that IP address.
 3. Type in the login shown, then add sensors.
 

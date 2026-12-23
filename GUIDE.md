@@ -72,7 +72,7 @@ However you install it, it starts with the computer afterwards. The **Autostart*
 ## SNMP
 
 1. Click **Add device** and pick a type.
-2. Click the device, then the **Connect** tab. Add a device in PRTG with the IP address shown there.
+2. Click the device. Add a device in PRTG with the address shown in its panel.
 3. Under **Credentials for SNMP Devices**, enter the version, community string and port shown on the page.
 4. Add **SNMP System Uptime** first, then the other sensors it suggests.
 
@@ -93,7 +93,7 @@ PRTG reaches WMI through DCOM or WSMan. **WMI Protocol** in the PRTG Administrat
 
 Only one Windows machine per IP address can do WMI. A second one (another Windows server, or a SQL Server) shows **WMI needs its own IP address here**. Type a free address and press **Use it**. With WSMan and v2 sensors, you can also share the address and give each one its own port under **Setup > Network**.
 
-The **Log** tab shows every query PRTG sent and what came back, newest first. If a sensor fails, look there first, or press **Only problems**. You can also save the full WMI conversation to a file there.
+**⋯ > Log** shows every query PRTG sent and what came back, newest first. If a sensor fails, look there first, or press **Only problems**. You can also save the full WMI conversation to a file there.
 
 ### A login that isn't an administrator
 
@@ -107,7 +107,7 @@ On a Windows server, **Setup > What the PRTG login is allowed to do** starts as 
 | Read the service list | Service sensors |
 | Manage auditing and security log | Security event log |
 
-Over DCOM, a login that isn't an administrator is refused altogether, as PRTG's own guide asks for an administrator there. The **Log** tab names the missing right. The rights follow Paessler's articles on [WMI sensors](https://helpdesk.paessler.com/en/support/solutions/articles/76000062954-my-wmi-sensors-don-t-work-what-can-i-do) and [non-administrator accounts](https://helpdesk.paessler.com/en/support/solutions/articles/76000088235-how-can-i-use-a-non-administrator-windows-account-for-wmi-monitoring-via-the-wsman-protocol-). Real Windows may word its errors differently.
+Over DCOM, a login that isn't an administrator is refused altogether, as PRTG's own guide asks for an administrator there. **⋯ > Log** names the missing right. The rights follow Paessler's articles on [WMI sensors](https://helpdesk.paessler.com/en/support/solutions/articles/76000062954-my-wmi-sensors-don-t-work-what-can-i-do) and [non-administrator accounts](https://helpdesk.paessler.com/en/support/solutions/articles/76000088235-how-can-i-use-a-non-administrator-windows-account-for-wmi-monitoring-via-the-wsman-protocol-). Real Windows may word its errors differently.
 
 ## Mac
 
@@ -125,7 +125,7 @@ To remove it, turn off **Start at sign-in**, quit, and move the app to the Trash
 
 ## See your real PRTG sensors
 
-Open a device's **Connect** tab, then **In your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
+Click a device, then open **Sensors in your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
 
 The key is kept on the computer running Ping.Labs and is never shown on the page again.
 
@@ -149,7 +149,7 @@ Each device only offers what a real one would run. A switch gets a web page, SSH
 
 ## Database servers
 
-Each database is its own device, the way it usually is in a real network. Click **Add device** and pick **SQL Server**, **MySQL server** or **PostgreSQL server**. You first give it its own IP address, and the dialog says whether that address is free. This needs admin rights: the Linux service has them, on Windows use **Run as administrator**. The **Connect** tab shows the server, port, database, user and password to type into PRTG.
+Each database is its own device, the way it usually is in a real network. Click **Add device** and pick **SQL Server**, **MySQL server** or **PostgreSQL server**. You first give it its own IP address, and the dialog says whether that address is free. This needs admin rights: the Linux service has them, on Windows use **Run as administrator**. The device's panel shows the server, port, database, user and password to type into PRTG.
 
 | Device | Runs on | Sensor in PRTG |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ Each database is its own device, the way it usually is in a real network. Click 
 - **Login:** user and password are the device's Windows login (`prtg` / `prtg` unless you changed them). `sa`, `root` and `postgres` work too, with the same password.
 - **SQL Server login and encryption:** use SQL Server authentication (Windows authentication works too). The certificate is self-made, so tick "trust the server certificate" if the sensor asks for encryption.
 - **What it answers:** there is no real database. Any `SELECT` returns one row with the number set under **Setup > Database**, so `SELECT COUNT(*) FROM orders` works. Questions about the server itself, such as its version and its list of databases, get proper answers.
-- **Break it:** the "stopped" button on **Control** stops the database. "Refuse logins" gives a login failed error and "Delay in ms" makes queries slow.
+- **Break it:** the "stopped" button under **⋯ > Break something** stops the database. "Refuse logins" gives a login failed error and "Delay in ms" makes queries slow.
 - **WMI:** the SQL Server device answers the WMI sensors on its own address. Named instances aren't simulated.
 
 Not simulated: **Oracle SQL v2**, and **Microsoft Azure SQL Database**, which needs a real Azure account.
@@ -171,7 +171,7 @@ A Windows server you added a SQL Server to in an older version keeps it.
 
 **Linux devices** (Linux server, MySQL, PostgreSQL) answer SSH. **Windows devices** (Windows server, SQL Server) answer Remote Desktop. Devices you already had get these when you update.
 
-**SSH sensors in PRTG:** in the device's settings, open **Credentials for Linux/Solaris/macOS (SSH/WBEM) Systems**, turn off inheritance, and type the User Name, Password and **SSH Port** shown on the **Connect** tab. The port is 22 when the device has its own IP address, and usually 2222 when it shares this computer's.
+**SSH sensors in PRTG:** in the device's settings, open **Credentials for Linux/Solaris/macOS (SSH/WBEM) Systems**, turn off inheritance, and type the User Name, Password and **SSH Port** shown in the device's panel, under **SSH**. The port is 22 when the device has its own IP address, and usually 2222 when it shares this computer's.
 
 | Sensor | What you get |
 | --- | --- |
@@ -181,9 +181,9 @@ A Windows server you added a SQL Server to in an older version keeps it.
 | SSH Script | `sample.sh` returns the CPU load |
 | SSH Script Advanced | `sample.xml.sh` returns the CPU load |
 
-Nothing runs on your computer: the simulator makes up the answer to each command. If a sensor fails, open the **Log** tab. It lists every command PRTG sent, and marks the ones the simulator doesn't know. Copy that line and report it.
+Nothing runs on your computer: the simulator makes up the answer to each command. If a sensor fails, open **⋯ > Log**. It lists every command PRTG sent, and marks the ones the simulator doesn't know. Copy that line and report it.
 
-**RDP (Remote Desktop) sensor:** add it to a Windows device and set the sensor's port to the one on the **Connect** tab (3389 with its own IP address, otherwise 33389). There is no desktop behind it, so a real Remote Desktop client connects and shows nothing.
+**RDP (Remote Desktop) sensor:** add it to a Windows device and set the sensor's port to the one in the device's panel, under **RDP**, (3389 with its own IP address, otherwise 33389). There is no desktop behind it, so a real Remote Desktop client connects and shows nothing.
 
 To see the sensors go down, use **Connect > More sensors: add a service** and switch on **Refuse logins** or **Stop answering**.
 
@@ -206,7 +206,7 @@ Below the port, choose what the certificate should look like:
 
 Add a **VMware ESXi host** device and it comes with everything the four VMware (SOAP) sensors need: three virtual machines, two datastores and a handful of hardware health readings, already connected up the way a real ESXi host presents them.
 
-Add the sensor straight against the device's address, using the **VMware/XenServer** credentials shown on the device's **Connect** tab (the user name and password are made up; PRTG just needs something to send). Since PRTG asks for a specific object by its Managed Object Identifier (MOID) rather than discovering it, use these fixed IDs:
+Add the sensor straight against the device's address, using the **VMware/XenServer** credentials shown in the device's panel (the user name and password are made up; PRTG just needs something to send). Since PRTG asks for a specific object by its Managed Object Identifier (MOID) rather than discovering it, use these fixed IDs:
 
 | Sensor | Object | MOID |
 | --- | --- | --- |
@@ -237,7 +237,7 @@ A panel at the bottom of the window stays in view however many racks there are. 
 The main screen is a small server room. Devices sit in racks, the way they do in a real one: a "Shop" rack might hold a switch, a Windows server and a UPS.
 
 - **+ New rack** at the top makes an empty rack. Each rack has its own **+ Add** button, so the device goes straight into that rack. The Add device window also lets you pick the rack, or make a new one.
-- **Move a device** by dragging it onto another rack in Simple view, with **Move to** in the rack's window, or with **Rack** on the device's **Setup** tab.
+- **Move a device** by dragging it onto another rack in Simple view, with **Move to** in the rack's window, or with **Rack** under the device's **⋯ > Setup**.
 - **Hide panel**, at the top, puts the device panel away so the racks get the whole window. Picking a device, or **Show panel**, brings it back.
 - **Rename** a rack from its header. An empty rack can be deleted.
 - In the 3D room, drag to turn it, scroll to zoom, and click a rack to see every device in it. The floating label shows the rack's name and how many devices it holds. A rack's light follows its worst device, so it turns red when anything inside is broken, and it flashes when PRTG asks one of them something.
@@ -255,7 +255,7 @@ The simulator remembers which one you picked. If a computer has no graphics card
 
 ## Troubleshooting a ticket
 
-Open a device. The **Control** tab breaks it, and the **Log** tab shows what PRTG did.
+Open a device and press **⋯**. **Break something** breaks it, and **Log** shows what PRTG did.
 
 - **Make it fail like a ticket.** Buttons under **Break something**, for problems customers report:
   - **SNMP:** time out completely, answer in 5.2 seconds (just past PRTG's 5 second timeout), ignore GETBULK like an old agent, have no 64-bit counters, let 32-bit traffic counters roll over within a minute, or renumber the ports at every reboot. You can also list OIDs that answer "No such object".
@@ -268,12 +268,12 @@ Open a device. The **Control** tab breaks it, and the **Log** tab shows what PRT
 
 ## SNMP v3
 
-On a device's **Setup** tab, choose **v3**, set one user and press **Save**:
+Under a device's **⋯ > Setup**, choose **v3**, set one user and press **Save**:
 - **Authentication:** MD5, SHA, SHA-224, SHA-256, SHA-384 or SHA-512.
 - **Encryption:** DES, AES-128, AES-192 or AES-256.
 - **Refuse SNMP v1 and v2c** makes the device v3 only.
 
-When PRTG's settings don't match, the device answers the way a real one does, with the standard SNMP v3 error reports. The **Connect** tab and the request log say what was wrong: the user name, the authentication password or type, the encryption password or type, the security level, or the engine ID.
+When PRTG's settings don't match, the device answers the way a real one does, with the standard SNMP v3 error reports. The device's panel and the request log say what was wrong: the user name, the authentication password or type, the encryption password or type, the security level, or the engine ID.
 
 ## Lab files and load tests
 
@@ -316,7 +316,7 @@ On Windows, this needs **Run as administrator**.
 
 The first time you open the page, a small guide called Patch walks you through it. Click **Help** to see it again.
 
-On the **Control** tab, select a port and press **Unplug**, or press a button under **Break something**. **Fix everything** undoes it all.
+Under **⋯ > Break something**, select a port and press **Unplug**, or press a button under **Break something**. **Fix everything** undoes it all.
 
 | Do this | PRTG should show |
 | --- | --- |
