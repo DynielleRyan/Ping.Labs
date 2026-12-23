@@ -30,6 +30,7 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 ## New in 2.6
 
 - A Mac app for Apple silicon (beta).
+- 2.6.1: security and stability fixes. A damaged lab file or a cut-off request can no longer freeze or crash the app.
 
 ## What you can simulate
 
