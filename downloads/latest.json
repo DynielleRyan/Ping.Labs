@@ -1,9 +1,9 @@
-{"version": "2.7.0", "commit": "1facab1c257fdb5a7277afe89f4fdd0f94263dc2", "sha256": {
-  "Ping.Labs-arm64.deb": "2d905cfa4739fd1bb79bc8565cd292acf3b6d89a9a71eac6a35f5a902b5fbecf",
-  "Ping.Labs-arm64.tar.gz": "537a162f9d15b62da670bcc22079e3cf6f3631c7fc239998d6a5532051bc2232",
-  "Ping.Labs-mac.zip": "935a1e3a3511758c15e19e9a218aa38bd2eae466e4a7f638a2bac651316eaf70",
-  "Ping.Labs.deb": "87050cc676041eaa5d648c3bb155b2f7751e5c8e6f6df527ea1906dbedbca821",
-  "Ping.Labs.exe": "dcaa7c8dbe7bb51e6ae8d5e0f51f6b94221f8dd06def4d41e3638ba72af2c949",
-  "Ping.Labs.run": "5a020e83148e9daf3c96d4be8139d7ea077118f098d68db357b7764dd8500b40",
-  "Ping.Labs.tar.gz": "077ebeb591675df54622ec5c9e5e16ec535b7d3562f65bf9659e51dbc74305d3"
+{"version": "2.8.0", "commit": "cccd7388b798c0a49da41aa9bc70eeb7ca538b39", "sha256": {
+  "Ping.Labs-arm64.deb": "f77a5160292f64fd504437d5d6b89cfa85c3ececd27e1167a77b3c4d73815a74",
+  "Ping.Labs-arm64.tar.gz": "199885af21eaec0d5524f653131306f112909b1eda9941a86664ed64e1b373ed",
+  "Ping.Labs-mac.zip": "111ca239a410d84e68e9e2503975d6399a3ff47868c293ce21d3a7590e7c216e",
+  "Ping.Labs.deb": "f2f1f03a5cb15828ce5b9162bf739dbe4afff9a6cac17d2a7f1eb90d3fdb9070",
+  "Ping.Labs.exe": "b039acf84014a66627bfb9f087b648bb30f9215f7032e152054b0f687ee97617",
+  "Ping.Labs.run": "75bee16cd1f7b1cd0f90fb0abb4ad7eae59916305f385c2aa243c6dce1b1691a",
+  "Ping.Labs.tar.gz": "edadf9a05c1c1fc4de1f515c6b2f65a9fbec872e63564f677b9181837e803c5d"
 }}
