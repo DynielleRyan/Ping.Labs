@@ -27,6 +27,10 @@ On Linux, run the command in the folder that holds the file (usually `cd ~/Downl
 
 WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
 
+## New in 2.8.1
+
+- The SSH Meminfo sensor's script is now answered.
+
 ## New in 2.8
 
 - A much simpler side panel: pick the sensor type, then click a value to copy it.
