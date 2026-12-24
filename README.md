@@ -27,6 +27,9 @@ On Linux, run the command in the folder that holds the file (usually `cd ~/Downl
 
 WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
 
+## New in 2.9.1
+- Breaking an open port now refuses the connection, so PRTG's Port sensor goes down.
+
 ## New in 2.9
 
 - Each device shows which probe monitors it in your PRTG: **Local probe**, **Remote probe** or **MPP**. Connect PRTG under **Sensors in your PRTG** first.
