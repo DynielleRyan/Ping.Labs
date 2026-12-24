@@ -125,7 +125,7 @@ To remove it, turn off **Start at sign-in**, quit, and move the app to the Trash
 
 ## See your real PRTG sensors
 
-Click a device, then open **Sensors in your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
+Click a device, then open **Sensors in your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. It also shows under the device's name whether your local probe, a remote probe or a multi-platform probe (MPP) monitors it. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
 
 The key is kept on the computer running Ping.Labs and is never shown on the page again.
 
