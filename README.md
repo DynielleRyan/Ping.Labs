@@ -9,7 +9,7 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 3. Point PRTG at them. They answer over your network like real devices.
 4. Break something and watch the sensor turn red.
 
-![The 3D server room with the device panel](screenshots/room.png)
+![Every device, service, protocol and fault Ping.Labs can simulate](screenshots/simulates.png)
 
 ## Download
 
@@ -56,6 +56,8 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 | **Faults** | Power, fan, service, wrong password, slow or lost replies, full disk, high CPU |
 
 ## Screens
+
+![The 3D server room with the device panel](screenshots/room.png)
 
 | Racks | Break something |
 | --- | --- |
