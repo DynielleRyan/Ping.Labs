@@ -9,6 +9,12 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 3. Point PRTG at them. They answer over your network like real devices.
 4. Break something and watch the sensor turn red.
 
+> The screenshots show 3.0. Its downloads are not out yet, so the files below are still 2.9.1.
+
+![Rack view: each rack wired to the PRTG probe that watches it](screenshots/room.png)
+
+**Rack view** shows your lab in 3D, with each rack wired to the probe that monitors it. The probe has to be able to reach the computer Ping.Labs runs on, over the same network, routing or a VPN.
+
 ![Every device, service, protocol and fault Ping.Labs can simulate](screenshots/simulates.png)
 
 ## Download
@@ -63,8 +69,6 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 | **Faults** | Power, fan, service, wrong password, slow or lost replies, full disk, high CPU |
 
 ## Screens
-
-![The 3D server room with the device panel](screenshots/room.png)
 
 | Racks | Break something |
 | --- | --- |
