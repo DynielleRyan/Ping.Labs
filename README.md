@@ -42,33 +42,6 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 - Racks fold away, and a new install offers a ready-made starter lab.
 - Fixed: large volumes showing 0 % free, the firewall's CPU and memory sensors, the Windows tray menu, and repeated clicks adding several devices.
 
-## New in 2.9.1
-- Breaking an open port now refuses the connection, so PRTG's Port sensor goes down.
-
-## New in 2.9
-
-- Each device shows which probe monitors it in your PRTG: **Local probe**, **Remote probe** or **MPP**. Connect PRTG under **Sensors in your PRTG** first.
-
-## New in 2.8.1
-
-- The SSH Meminfo sensor's script is now answered.
-
-## New in 2.8
-
-- A much simpler side panel: pick the sensor type, then click a value to copy it.
-- Break something, Services, Log, Setup, Restart, Turn off, Duplicate and Delete are behind **⋯** next to the device's name.
-
-## New in 2.7
-
-- **Sensors in your PRTG**: connect your PRTG with a read-only API key, and each device's panel lists the sensors PRTG really has on it, with their status.
-- A proper sign-in screen for the page password, with no user name to guess.
-- 2.7.1: an SSH command Ping.Labs doesn't know is written whole to the system log.
-
-## New in 2.6
-
-- A Mac app for Apple silicon (beta).
-- 2.6.1: security and stability fixes. A damaged lab file or a cut-off request can no longer freeze or crash the app.
-
 ## What you can simulate
 
 | | |
