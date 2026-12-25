@@ -93,7 +93,7 @@ PRTG reaches WMI through DCOM or WSMan. **WMI Protocol** in the PRTG Administrat
 
 Only one Windows machine per IP address can do WMI. A second one (another Windows server, or a SQL Server) shows **WMI needs its own IP address here**. Type a free address and press **Use it**. With WSMan and v2 sensors, you can also share the address and give each one its own port under **Setup > Network**.
 
-**⋯ > Log** shows every query PRTG sent and what came back, newest first. If a sensor fails, look there first, or press **Only problems**. You can also save the full WMI conversation to a file there.
+A device's **Logs** tab shows every query PRTG sent and what came back, newest first. If a sensor fails, look there first, or press **Only problems**. You can also save the full WMI conversation to a file there.
 
 ### A login that isn't an administrator
 
@@ -107,7 +107,7 @@ On a Windows server, **Setup > What the PRTG login is allowed to do** starts as 
 | Read the service list | Service sensors |
 | Manage auditing and security log | Security event log |
 
-Over DCOM, a login that isn't an administrator is refused altogether, as PRTG's own guide asks for an administrator there. **⋯ > Log** names the missing right. The rights follow Paessler's articles on [WMI sensors](https://helpdesk.paessler.com/en/support/solutions/articles/76000062954-my-wmi-sensors-don-t-work-what-can-i-do) and [non-administrator accounts](https://helpdesk.paessler.com/en/support/solutions/articles/76000088235-how-can-i-use-a-non-administrator-windows-account-for-wmi-monitoring-via-the-wsman-protocol-). Real Windows may word its errors differently.
+Over DCOM, a login that isn't an administrator is refused altogether, as PRTG's own guide asks for an administrator there. A device's **Logs** tab names the missing right. The rights follow Paessler's articles on [WMI sensors](https://helpdesk.paessler.com/en/support/solutions/articles/76000062954-my-wmi-sensors-don-t-work-what-can-i-do) and [non-administrator accounts](https://helpdesk.paessler.com/en/support/solutions/articles/76000088235-how-can-i-use-a-non-administrator-windows-account-for-wmi-monitoring-via-the-wsman-protocol-). Real Windows may word its errors differently.
 
 ## Mac
 
@@ -125,7 +125,7 @@ To remove it, turn off **Start at sign-in**, quit, and move the app to the Trash
 
 ## See your real PRTG sensors
 
-Click a device, then open **Sensors in your PRTG**. Type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. It also shows under the device's name whether your local probe, a remote probe or a multi-platform probe (MPP) monitors it. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
+Click a device, then open **Settings > PRTG connection** and type PRTG's address and an API key (in PRTG: **Setup > Account Settings > API Keys**, read access is enough). Ping.Labs then lists the sensors PRTG has on that device, with their status, and only ever reads. It also shows under the device's name whether your local probe, a remote probe or a multi-platform probe (MPP) monitors it. The device in PRTG must use the address Ping.Labs shows for it. Devices that share this computer's address are told apart by name, so give them the same name in PRTG.
 
 The key is kept on the computer running Ping.Labs and is never shown on the page again.
 
@@ -160,7 +160,7 @@ Each database is its own device, the way it usually is in a real network. Click 
 - **Login:** user and password are the device's Windows login (`prtg` / `prtg` unless you changed them). `sa`, `root` and `postgres` work too, with the same password.
 - **SQL Server login and encryption:** use SQL Server authentication (Windows authentication works too). The certificate is self-made, so tick "trust the server certificate" if the sensor asks for encryption.
 - **What it answers:** there is no real database. Any `SELECT` returns one row with the number set under **Setup > Database**, so `SELECT COUNT(*) FROM orders` works. Questions about the server itself, such as its version and its list of databases, get proper answers.
-- **Break it:** the "stopped" button under **⋯ > Break something** stops the database. "Refuse logins" gives a login failed error and "Delay in ms" makes queries slow.
+- **Break it:** the "stopped" button under **Break it** stops the database. "Refuse logins" gives a login failed error and "Delay in ms" makes queries slow.
 - **WMI:** the SQL Server device answers the WMI sensors on its own address. Named instances aren't simulated.
 
 Not simulated: **Oracle SQL v2**, and **Microsoft Azure SQL Database**, which needs a real Azure account.
@@ -181,15 +181,15 @@ A Windows server you added a SQL Server to in an older version keeps it.
 | SSH Script | `sample.sh` returns the CPU load |
 | SSH Script Advanced | `sample.xml.sh` returns the CPU load |
 
-Nothing runs on your computer: the simulator makes up the answer to each command. If a sensor fails, open **⋯ > Log**. It lists every command PRTG sent, and marks the ones the simulator doesn't know. Copy that line and report it.
+Nothing runs on your computer: the simulator makes up the answer to each command. If a sensor fails, open A device's **Logs** tab. It lists every command PRTG sent, and marks the ones the simulator doesn't know. Copy that line and report it.
 
 **RDP (Remote Desktop) sensor:** add it to a Windows device and set the sensor's port to the one in the device's panel, under **RDP**, (3389 with its own IP address, otherwise 33389). There is no desktop behind it, so a real Remote Desktop client connects and shows nothing.
 
-To see the sensors go down, use **Connect > More sensors: add a service** and switch on **Refuse logins** or **Stop answering**.
+To see the sensors go down, use the **Services** tab and switch on **Refuse logins** or **Stop answering**.
 
 ## SSL/TLS sensors
 
-Network gear and servers can get a **TLS/SSL port** under **Connect > More sensors: add a service**: add it, then use the **SSL Certificate** or **SSL Security Check** sensor against the address and port shown. The certificate is made up and self-signed, so tell the sensor to accept an unknown issuer (and, with the **SSL Certificate** sensor, to skip the revocation check, since there's no real one to look up).
+Network gear and servers can get a **TLS/SSL port** under the **Services** tab: add it, then use the **SSL Certificate** or **SSL Security Check** sensor against the address and port shown. The certificate is made up and self-signed, so tell the sensor to accept an unknown issuer (and, with the **SSL Certificate** sensor, to skip the revocation check, since there's no real one to look up).
 
 Below the port, choose what the certificate should look like:
 
@@ -232,30 +232,21 @@ The device's knobs drive what the sensors see: the CPU and memory sliders move t
 
 A panel at the bottom of the window stays in view however many racks there are. It counts what is broken right now and lists each problem with its device and rack, what PRTG will make of it, which sensor to check, and how long it has been broken. Fix one, or all of them, from there. The **PRTG requests** tab shows what has been asked across all devices. Drag its top edge to resize it, or hide it to a single line.
 
-## The 3D room
+## Racks and views
 
-The main screen is a small server room. Devices sit in racks, the way they do in a real one: a "Shop" rack might hold a switch, a Windows server and a UPS.
+The **Lab** page shows your devices in racks, with the selected device's panel beside them.
 
-- **+ New rack** at the top makes an empty rack. Each rack has its own **+ Add** button, so the device goes straight into that rack. The Add device window also lets you pick the rack, or make a new one.
-- **Move a device** by dragging it onto another rack in Simple view, with **Move to** in the rack's window, or with **Rack** under the device's **⋯ > Setup**.
-- **Hide panel**, at the top, puts the device panel away so the racks get the whole window. Picking a device, or **Show panel**, brings it back.
-- **Rename** a rack from its header. An empty rack can be deleted.
-- In the 3D room, drag to turn it, scroll to zoom, and click a rack to see every device in it. The floating label shows the rack's name and how many devices it holds. A rack's light follows its worst device, so it turns red when anything inside is broken, and it flashes when PRTG asks one of them something.
-- **Simple** shows the racks as plain lists side by side. Choose 1, 2 or 4 across. Each device is one line with a chip that says when it was last reached.
-
-Press **Arrange racks** in the room to design it yourself. Drag a rack to another square, drop it on a rack to swap the two, and use **Room size** − and + to make the room smaller or bigger (up to 5 by 5 squares). Where you put things is remembered in that browser. Little admins walk the aisles, and go and stand by a rack when it breaks.
-
-The simulator remembers which one you picked. If a computer has no graphics card and the room is slow, the simulator drops the glow first and then tells you to use Simple. The room fits 20 racks, so use Simple for more.
-
-**The room:** drag a rack by its top or side to move it, and drag the floor to turn the room. Two dogs live downstairs: Packet, a black labrador, and Ping, a golden retriever. Cache, the cat, sleeps on a cooling unit. They have their own houses and bowls. They wander the office and ask the staff for a pat, but never go into the server room. You can click any of them to pet them too.
-
-**Freeze** stops the animation to save your computer's resources, and is remembered in that browser. Racks and pets still respond when you click them.
-
-**Change the order in a rack:** drag a device up or down, in the 3D room or in the Simple view (grab the dots). In Simple view you can also drag it to another rack, or select its name and press Alt+Up or Alt+Down.
+- **New rack** makes an empty rack. Each rack has its own **+ Add** button.
+- **Move a device** by dragging it onto another rack, or with **Move** in its panel. In Simple view, Alt+Up and Alt+Down move the focused row.
+- **Rename** a rack from its title. An empty rack can be deleted.
+- **Simple** lists the racks in one or two columns. The arrow beside a rack's name folds it away.
+- **Rack view** draws the racks in 3D. Drag the floor or right-drag to turn it, scroll to zoom, and Shift-drag to slide. Drag racks, devices and probes to arrange them; nothing can overlap. **Reset view** returns to the starting angle.
+- **Probes** appear once PRTG is connected under **Settings**. They show which probe watches each rack; the assignment itself is changed in PRTG.
+- **What happened**, under the racks, lists what is broken and what changed.
 
 ## Troubleshooting a ticket
 
-Open a device and press **⋯**. **Break something** breaks it, and **Log** shows what PRTG did.
+Open a device. **Break it** breaks it, and **Logs** shows what PRTG did.
 
 - **Make it fail like a ticket.** Buttons under **Break something**, for problems customers report:
   - **SNMP:** time out completely, answer in 5.2 seconds (just past PRTG's 5 second timeout), ignore GETBULK like an old agent, have no 64-bit counters, let 32-bit traffic counters roll over within a minute, or renumber the ports at every reboot. You can also list OIDs that answer "No such object".
@@ -268,7 +259,7 @@ Open a device and press **⋯**. **Break something** breaks it, and **Log** show
 
 ## SNMP v3
 
-Under a device's **⋯ > Setup**, choose **v3**, set one user and press **Save**:
+Under a device's **Setup** tab, choose **v3**, set one user and press **Save**:
 - **Authentication:** MD5, SHA, SHA-224, SHA-256, SHA-384 or SHA-512.
 - **Encryption:** DES, AES-128, AES-192 or AES-256.
 - **Refuse SNMP v1 and v2c** makes the device v3 only.
@@ -283,13 +274,11 @@ When PRTG's settings don't match, the device answers the way a real one does, wi
 
 ## Templates
 
-Devices sit in racks in the room, or in a rack in Simple view. Your saved templates are in a strip above them, so they are always one click away.
-
-Set a device up the way you like it (services, readings, Windows login, interfaces, your own OIDs), open **Setup > Save as template** and save it. Your templates appear above the room as buttons. Press one to add a device like it, or press the small × next to it to delete it. Faults, unplugged cables and connection problems are not saved, so a new device from a template always starts healthy. Templates are kept in `templates.json` next to `devices.json`. Devices copied from a real one can't be saved as templates yet.
+Set a device up the way you like it (services, readings, Windows login, interfaces, your own OIDs), open **Setup > Save as template** and save it. Your templates appear as buttons you can reach in one click. Press one to add a device like it, or press the small × next to it to delete it. Faults, unplugged cables and connection problems are not saved, so a new device from a template always starts healthy. Templates are kept in `templates.json` next to `devices.json`. Devices copied from a real one can't be saved as templates yet.
 
 ## Web server for HTTP sensors
 
-Open **Connect > More sensors: add a service** on a device and add a **Web server**. It works with PRTG's HTTP, HTTP v2, HTTP Advanced, HTTP Content and HTTP Data Advanced sensors, over http or https on the same port. https uses a certificate the simulator made itself, so tell the sensor to accept it. Pages to try:
+Open a device's **Services** tab and add a **Web server**. It works with PRTG's HTTP, HTTP v2, HTTP Advanced, HTTP Content and HTTP Data Advanced sensors, over http or https on the same port. https uses a certificate the simulator made itself, so tell the sensor to accept it. Pages to try:
 
 - `/` is a normal page that says `Status: OK`. `/health` and `/api/status` answer with JSON for text and value checks.
 - `/prtg.json` is for HTTP Data Advanced, and `/values` is for HTTP Content.
@@ -316,7 +305,7 @@ On Windows, this needs **Run as administrator**.
 
 The first time you open the page, a small guide called Patch walks you through it. Click **Help** to see it again.
 
-Under **⋯ > Break something**, select a port and press **Unplug**, or press a button under **Break something**. **Fix everything** undoes it all.
+Under **Break it**, select a port and press **Unplug**, or press a button under **Break something**. **Fix everything** undoes it all.
 
 | Do this | PRTG should show |
 | --- | --- |

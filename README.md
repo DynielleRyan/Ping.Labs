@@ -9,8 +9,6 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 3. Point PRTG at them. They answer over your network like real devices.
 4. Break something and watch the sensor turn red.
 
-> The screenshots show 3.0. Its downloads are not out yet, so the files below are still 2.9.1.
-
 ![Rack view: each rack wired to the PRTG probe that watches it](screenshots/room.png)
 
 **Rack view** shows your lab in 3D, with each rack wired to the probe that monitors it. The probe has to be able to reach the computer Ping.Labs runs on, over the same network, routing or a VPN.
@@ -32,6 +30,17 @@ Simulated network devices for testing and demoing PRTG, with no hardware needed.
 On Linux, run the command in the folder that holds the file (usually `cd ~/Downloads`). Then open **Ping.Labs** from your application menu, or `http://localhost:8080`.
 
 WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI device don't work yet, because they need their own IP address.
+
+## New in 3.0
+
+- A new layout: a sidebar, one search for devices, views and settings, and tooltips on the fields.
+- **Rack view** replaces the 3D room: turn it, zoom it, drag racks, devices and probes, and see which probe watches what.
+- Each device has its own tabs: **Setup**, **Add to PRTG**, **Break it**, **Services**, **Sensors** and **Logs**.
+- Change a login or port right where you copy it.
+- Each device shows how often it is asked, worked out from what arrives.
+- Enter your PRTG address and API key once, under **Settings**.
+- Racks fold away, and a new install offers a ready-made starter lab.
+- Fixed: large volumes showing 0 % free, the firewall's CPU and memory sensors, the Windows tray menu, and repeated clicks adding several devices.
 
 ## New in 2.9.1
 - Breaking an open port now refuses the connection, so PRTG's Port sensor goes down.
