@@ -34,6 +34,7 @@ WMI over DCOM needs Linux or a Mac. On a Mac, database servers and a second WMI 
 ## New in 3.0
 
 - 3.0.1: each device says why it isn't working, and how to fix it.
+- 3.0.2: the Linux downloads install again.
 - A new layout: a sidebar, one search for devices, views and settings, and tooltips on the fields.
 - **Rack view** replaces the 3D room: turn it, zoom it, drag racks, devices and probes, and see which probe watches what.
 - Each device has its own tabs: **Setup**, **Add to PRTG**, **Break it**, **Services**, **Sensors** and **Logs**.
